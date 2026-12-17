@@ -1,0 +1,73 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Hver elevs private dokument (ID er SHA-256 hash af navn + PIN)
+    // "allow list: if false" gør at ingen kan hente en liste over alle dokumenter i nisse_users!
+    match /nisse_users/{userHashId} {
+      allow get, create, update: if true;
+      allow list: if false;
+      allow delete: if false;
+    }
+
+    // Offentlig klasseliste, oprettelses-status, forceLogout & profil-ønsker
+    match /nisse_meta/{docId} {
+      allow read, write: if true;
+    }
+
+    // Klassens Julekalender (24 låger administreret af Nissechefen)
+    match /nisse_calendar/{docId} {
+      allow read, write: if true;
+    }
+
+    // Detektiv-noter og gæt gemt til klassens store Nisse-Afsløring
+    match /nisse_reveal_notes/{studentId} {
+      allow read, write: if true;
+    }
+
+    // Live Multiplayer Nisse-Stratego kampe (2 skærme i realtid!)
+    match /nisse_stratego_games/{gameId} {
+      allow read, write: if true;
+    }
+
+    // Live Multiplayer-rum
+    match /nisse_live_rooms/{roomId} {
+      allow read, write: if true;
+    }
+
+    // 1-mod-1 udfordringer mellem klassekammerater
+    match /nisse_challenges/{challengeId} {
+      allow read, write: if true;
+    }
+
+    // Klassens Highscore & Dueller-rangliste
+    match /nisse_leaderboard/{entryId} {
+      allow read, write: if true;
+    }
+
+    // Klassens Byttecentral (bytte tilbehør & Sne-Point mellem elever)
+    match /nisse_trades/{tradeId} {
+      allow read, write: if true;
+    }
+
+    // Nisse-Vinted (Genbrug: sælg brugte ting videre for Sne)
+    match /nisse_vinted/{listingId} {
+      allow read, write: if true;
+    }
+
+    // Limited Edition lagerbeholdning i Julebutikken
+    match /nisse_shop_stock/{itemId} {
+      allow read, write: if true;
+    }
+
+    // Anonyme beskeder mellem Nisseven og Modtager (nøgle = modtagernavn, aldrig afsender!)
+    match /nisse_messages/{msgId} {
+      allow read, write: if true;
+    }
+
+    // Klassens fælles live julechat
+    match /nisse_class_chat/{msgId} {
+      allow read, write: if true;
+    }
+  }
+}
